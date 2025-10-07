@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySavrAI - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .login-title {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .otp-section {
+            display: none;
+        }
+        
+        .demo-note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1 class="login-title">🏦 MySavrAI Login</h1>
+        
+        <div id="messageDiv"></div>
+        
+        <!-- Email Step -->
+        <div id="emailSection" class="login-form">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+            <button type="button" id="sendOtpBtn" class="btn-primary">
+                Send OTP
+            </button>
+        </div>
+        
+        <!-- OTP Step -->
+        <div id="otpSection" class="otp-section">
+            <div class="form-group">
+                <label for="otp">Enter OTP</label>
+                <input type="text" id="otp" placeholder="6-digit OTP" maxlength="6" required>
+            </div>
+            <button type="button" id="verifyOtpBtn" class="btn-primary">
+                Verify & Login
+            </button>
+            <button type="button" id="backBtn" class="btn-secondary" style="margin-top: 10px; background: #6c757d;">
+                Back to Email
+            </button>
+        </div>
+        
+        <div class="demo-note">
+            <strong>Demo Mode:</strong> If email is not configured, OTP will be shown in the browser console and response.
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        
+        // Elements
+        const emailSection = document.getElementById('emailSection');
+        const otpSection = document.getElementById('otpSection');
+        const messageDiv = document.getElementById('messageDiv');
+        const emailInput = document.getElementById('email');
+        const otpInput = document.getElementById('otp');
+        const sendOtpBtn = document.getElementById('sendOtpBtn');
+        const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+        const backBtn = document.getElementById('backBtn');
+        
+        let currentEmail = '';
+        
+        // Show message
+        function showMessage(text, type = 'info') {
+            messageDiv.innerHTML = `<div class="message ${type}">${text}</div>`;
+        }
+        
+        // Send OTP
+        sendOtpBtn.addEventListener('click', async () => {
+            const email = emailInput.value.trim();
+            
+            if (!email) {
+                showMessage('Please enter your email address', 'error');
+                return;
+            }
+            
+            if (!email.includes('@')) {
+                showMessage('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            sendOtpBtn.disabled = true;
+            sendOtpBtn.innerHTML = '<span class="loading"></span> Sending OTP...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/send-otp`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentEmail = email;
+                    emailSection.style.display = 'none';
+                    otpSection.style.display = 'block';
+                    
+                    let message = data.message;
+                    if (data.demo_otp) {
+                        message += `<br><br><div style="background: #e7f3ff; padding: 15px; border-radius: 8px; border: 2px solid #2196F3;">
+                            <strong style="color: #1976D2; font-size: 18px;">🔐 Your Demo OTP: ${data.demo_otp}</strong><br>
+                            <small style="color: #666;">Copy this 6-digit code to the field below</small>
+                        </div>`;
+                        console.log('🔐 Demo OTP:', data.demo_otp);
+                        
+                        // Auto-fill OTP in demo mode
+                        setTimeout(() => {
+                            otpInput.value = data.demo_otp;
+                        }, 500);
+                    }
+                    showMessage(message, 'success');
+                    
+                    otpInput.focus();
+                } else {
+                    showMessage(data.message || 'Failed to send OTP', 'error');
+                }
+            } catch (error) {
+                console.error('Send OTP error:', error);
+                showMessage('Network error. Please check if the backend is running.', 'error');
+            }
+            
+            sendOtpBtn.disabled = false;
+            sendOtpBtn.innerHTML = 'Send OTP';
+        });
+        
+        // Verify OTP
+        verifyOtpBtn.addEventListener('click', async () => {
+            const otp = otpInput.value.trim();
+            
+            if (!otp || otp.length !== 6) {
+                showMessage('Please enter the 6-digit OTP', 'error');
+                return;
+            }
+            
+            verifyOtpBtn.disabled = true;
+            verifyOtpBtn.innerHTML = '<span class="loading"></span> Verifying...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/verify-otp`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        email: currentEmail, 
+                        otp: otp 
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Store auth data
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    showMessage('Login successful! Redirecting...', 'success');
+                    
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    showMessage(data.detail || 'Invalid OTP', 'error');
+                }
+            } catch (error) {
+                console.error('Verify OTP error:', error);
+                showMessage('Network error. Please try again.', 'error');
+            }
+            
+            verifyOtpBtn.disabled = false;
+            verifyOtpBtn.innerHTML = 'Verify & Login';
+        });
+        
+        // Back button
+        backBtn.addEventListener('click', () => {
+            otpSection.style.display = 'none';
+            emailSection.style.display = 'block';
+            messageDiv.innerHTML = '';
+            otpInput.value = '';
+        });
+        
+        // Enter key handlers
+        emailInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendOtpBtn.click();
+        });
+        
+        otpInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') verifyOtpBtn.click();
+        });
+        
+        // Check if already logged in
+        if (localStorage.getItem('authToken')) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

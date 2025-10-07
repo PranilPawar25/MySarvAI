@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MySavrAI</title>
+  <link rel="icon" href="res/logo.png" type="image/png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-container">
+      <!-- Left side: Logo and Brand Name -->
+      <div class="brand">
+        <img src="res/bg_logo.png" alt="MySavrAI Logo" class="logo">
+        <h1 class="brand-name">MySavrAI</h1>
+      </div>
+
+      <!-- Right side: Navigation Buttons -->
+      <nav class="nav-buttons">
+        <button class="nav-btn">Features</button>
+        <button class="nav-btn">How It Works</button>
+        <button class="nav-btn primary" onclick="window.location.href='login.html'">Login / Sign Up</button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+      <button class="nav-btn mobile">Features</button>
+      <button class="nav-btn mobile">How It Works</button>
+      <button class="nav-btn primary mobile" onclick="window.location.href='login.html'">Login / Sign Up</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="hero-badge">
+              <span class="star-icon">⭐</span>
+              <span>AI Powered Financial Advisor</span>
+            </div>
+            <h1 class="hero-title">
+              Your Personal<br>
+              <span class="highlight">Financial AI</span> Advisor
+            </h1>
+            <p class="hero-description">
+              Track spending, save smartly, and get human-like advice instantly. Let AI help you make better financial
+              decisions every day.
+            </p>
+            <div class="hero-buttons">
+              <button class="btn-primary">Sign Up Free →</button>
+              <button class="btn-secondary">💬 Try Chatbot</button>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="res/logo.png" alt="MySavrAI Financial AI" class="hero-logo">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Need of AI Section -->
+    <section class="need-of-ai">
+      <div class="need-of-ai-container">
+        <div class="section-header">
+          <h2 class="section-title">Everything You Need to <span class="highlight">Save Smarter</span></h2>
+          <p class="section-subtitle">Powerful features designed to help you take control of your finances</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Top Row Cards -->
+          <div class="feature-card">
+            <div class="feature-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="feature-title">AI Financial Advisor</h3>
+            <p class="feature-description">Get personalized advice on every purchase using the proven 50-30-20 rule</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon pink">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Smart Analytics</h3>
+            <p class="feature-description">Beautiful charts showing where your money goes and how to optimize spending
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Savings Tracking</h3>
+            <p class="feature-description">Set goals and watch your savings grow with real-time progress updates</p>
+          </div>
+
+          <!-- Bottom Row Cards -->
+          <div class="feature-card">
+            <div class="feature-icon orange">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="2" />
+                <circle cx="12" cy="16" r="1" stroke="currentColor" stroke-width="2" />
+                <path
+                  d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11"
+                  stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Secure & Private</h3>
+            <p class="feature-description">Your financial data is encrypted and protected with bank-level security</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon yellow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2" stroke="currentColor" stroke-width="2"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Real-time Insights</h3>
+            <p class="feature-description">Instant alerts when you're overspending or approaching your budget limits</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon purple">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" />
+                <rect x="7" y="8" width="10" height="6" rx="1" ry="1" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Easy Tracking</h3>
+            <p class="feature-description">Add expenses in seconds with smart categorization and receipt scanning</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How MySavrAI Works Section -->
+    <section class="how-it-works">
+      <div class="how-it-works-container">
+        <div class="section-header">
+          <h2 class="section-title">How <span class="highlight">MySavrAI</span> Works</h2>
+          <p class="section-subtitle">Start saving smarter in three simple steps</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3 class="step-title">Sign Up & Set Goals</h3>
+            <p class="step-description">Create your account and tell us about your income and savings goals</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <h3 class="step-title">Track Your Spending</h3>
+            <p class="step-description">Add expenses as you go or chat with AI before making purchases</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <h3 class="step-title">Get Smart Insights</h3>
+            <p class="step-description">Receive personalized advice and watch your savings grow automatically</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+      <div class="cta-container">
+        <h2 class="cta-title">Ready to Transform Your Financial Future?</h2>
+        <p class="cta-subtitle">Join thousands of users who are already saving smarter with AI</p>
+        <button class="cta-button">Get Started Free Today →</button>
+        <p class="cta-note">No credit card required • Free forever</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <img src="res/bg_logo.png" alt="MySavrAI Logo" class="footer-logo">
+        <span class="footer-brand-name">MySavrAI</span>
+      </div>
+      <div class="footer-copyright">
+        <span>© 2024 MySavrAI. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sign Up Modal -->
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal-container">
+      <button class="modal-close" id="closeModal">&times;</button>
+      <div class="modal-content">
+        <div class="modal-logo">
+          <img src="res/bg_logo.png" alt="MySavrAI Logo" class="signup-logo">
+        </div>
+
+        <!-- Sign In Form -->
+        <div class="signin-form-container">
+          <h2 class="modal-title">Welcome to MySavrAI</h2>
+          <p class="modal-subtitle">Sign in to continue</p>
+
+          <form class="signup-form">
+            <button type="button" class="google-btn">
+              <svg width="18" height="18" viewBox="0 0 18 18">
+                <path fill="#4285F4"
+                  d="M16.51 8H8.98v3h4.3c-.18 1-.74 1.48-1.6 2.04v2.01h2.6a7.8 7.8 0 0 0 2.38-5.88c0-.57-.05-.66-.15-1.18z" />
+                <path fill="#34A853"
+                  d="M8.98 16c2.16 0 3.97-.72 5.3-1.94l-2.6-2.04a4.8 4.8 0 0 1-7.18-2.53H1.83v2.07A8 8 0 0 0 8.98 16z" />
+                <path fill="#FBBC05" d="M4.5 9.49a4.8 4.8 0 0 1 0-3.07V4.35H1.83a8 8 0 0 0 0 7.28z" />
+                <path fill="#EA4335"
+                  d="M8.98 4.72c1.16 0 2.23.4 3.06 1.2l2.3-2.3A8 8 0 0 0 1.83 4.35L4.5 6.42a4.8 4.8 0 0 1 4.48-1.7z" />
+              </svg>
+              Continue with Google
+            </button>
+
+            <div class="divider">
+              <span>OR</span>
+            </div>
+
+            <div class="form-group">
+              <label for="signin-email">Email</label>
+              <input type="email" id="signin-email" placeholder="your@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="signin-password">Password</label>
+              <input type="password" id="signin-password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="signin-btn">Sign in</button>
+
+            <div class="form-footer">
+              <a href="#" class="forgot-link" id="showForgotForm">Forgot password?</a>
+              <span>Need an account? <a href="#" class="signup-link" id="showSignupForm">Sign up</a></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div class="signup-form-container" style="display: none;">
+          <div class="back-to-signin">
+            <button type="button" class="back-btn" id="backToSignin">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              Back to sign in
+            </button>
+          </div>
+          <h2 class="modal-title">Create your account</h2>
+
+          <form class="signup-form">
+            <div class="form-group">
+              <label for="signup-firstname">First Name</label>
+              <input type="text" id="signup-firstname" placeholder="Enter your first name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-email">Email</label>
+              <input type="email" id="signup-email" placeholder="your@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" placeholder="Min. 8 characters" required>
+              <div class="password-strength" id="passwordStrength"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirm-password">Confirm Password</label>
+              <input type="password" id="confirm-password" placeholder="Re-enter password" required>
+            </div>
+
+            <button type="submit" class="signin-btn" id="createAccountBtn">Create account</button>
+          </form>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div class="forgot-form-container" style="display: none;">
+          <div class="back-to-signin">
+            <button type="button" class="back-btn" id="backToSigninFromForgot">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              Back to sign in
+            </button>
+          </div>
+          <h2 class="modal-title">Reset your password</h2>
+          <p class="modal-subtitle">Enter your email and we'll send you a link to reset your password</p>
+
+          <form class="signup-form">
+            <div class="form-group">
+              <label for="forgot-email">Email</label>
+              <input type="email" id="forgot-email" placeholder="your@example.com" required>
+            </div>
+
+            <button type="submit" class="signin-btn" id="sendResetBtn">Send reset link</button>
+          </form>
+        </div>
+
+        <!-- Password Reset Success Form -->
+        <div class="reset-success-container" style="display: none;">
+          <div class="success-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="24" fill="#f3f4f6" />
+              <path d="M16 24L20 28L32 16" stroke="#10b981" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h2 class="modal-title">Check your email</h2>
+          <p class="modal-subtitle">We've sent password reset instructions to</p>
+          <p class="email-display" id="resetEmailDisplay">user@example.com</p>
+
+          <div class="success-message">
+            <p>Please check your email for the password reset link. It may take a few minutes to arrive.</p>
+          </div>
+
+          <button type="button" class="back-link" id="backToSigninFromSuccess">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            Back to sign in
+          </button>
+        </div>
+
+        <!-- Email Verification Form -->
+        <div class="verify-email-container" style="display: none;">
+          <div class="back-to-signin">
+            <button type="button" class="back-btn" id="backToSigninFromVerify">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              Back to sign in
+            </button>
+          </div>
+
+          <div class="verify-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="20" stroke="#64748b" stroke-width="2" fill="#f8fafc" />
+              <path d="M18 24L22 28L30 20" stroke="#10b981" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <h2 class="modal-title">Verify your email</h2>
+          <p class="modal-subtitle">We've sent a 6-digit code to</p>
+          <p class="email-display" id="verifyEmailDisplay">user@example.com</p>
+
+          <form class="verify-form">
+            <div class="code-inputs">
+              <input type="text" class="code-input" maxlength="1" id="code1">
+              <input type="text" class="code-input" maxlength="1" id="code2">
+              <input type="text" class="code-input" maxlength="1" id="code3">
+              <input type="text" class="code-input" maxlength="1" id="code4">
+              <input type="text" class="code-input" maxlength="1" id="code5">
+              <input type="text" class="code-input" maxlength="1" id="code6">
+            </div>
+            <p class="code-instruction">Enter the verification code sent to your email</p>
+
+            <button type="submit" class="signin-btn" id="verifyEmailBtn">Verify email</button>
+
+            <div class="resend-section">
+              <span>Didn't receive the code? <a href="#" class="resend-link" id="resendCode">Resend</a></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

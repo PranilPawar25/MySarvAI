@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - MySavrAI</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <!-- Dashboard Header -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <div class="brand">
+        <img src="res/bg_logo.png" alt="MySavrAI Logo" class="logo">
+        <h1 class="brand-name">MySavrAI</h1>
+        <span class="tagline">Your Financial AI</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="currency-selector">
+        <select id="currencySelect" class="currency-dropdown">
+          <option value="USD" data-symbol="$">USD ($)</option>
+          <option value="EUR" data-symbol="€">EUR (€)</option>
+          <option value="INR" data-symbol="₹">INR (₹)</option>
+          <option value="AED" data-symbol="د.إ">AED (د.إ)</option>
+        </select>
+      </div>
+      <button class="add-transaction-btn" id="addTransactionBtn">
+        <span class="plus-icon">+</span>
+        Add Transaction
+      </button>
+      <div class="user-menu"></div>
+      <img src="https://via.placeholder.com/40" alt="User Avatar" class="user-avatar" id="userAvatar">
+      <div class="user-dropdown" id="userDropdown">
+        <div class="user-info">
+          <span class="user-name" id="userName">User Name</span>
+          <span class="user-email" id="userEmail">user@example.com</span>
+        </div>
+        <hr>
+        <a href="#" class="dropdown-item">Profile Settings</a>
+        <a href="#" class="dropdown-item">Preferences</a>
+        <a href="#" class="dropdown-item" id="logoutBtn">Sign Out</a>
+      </div>
+    </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" data-section="home" id="homeNavBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          Home
+        </a>
+        <a href="#" class="nav-item active" data-section="dashboard" id="dashboardNavBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" />
+            <rect x="9" y="9" width="6" height="6" stroke="currentColor" stroke-width="2" />
+          </svg>
+          Dashboard
+        </a>
+      </nav>
+
+      <!-- Logout Button at Bottom -->
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="sidebarLogoutBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="16,17 21,12 16,7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <h1 class="welcome-title">Welcome back, <span class="user-name-display" id="welcomeUserName">Pranu!</span> 👋
+        </h1>
+        <p class="welcome-subtitle">Here's your financial overview for this month</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Current Balance</span>
+            <div class="stat-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2" stroke="currentColor" stroke-width="2" />
+                <line x1="1" y1="10" x2="23" y2="10" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-value">$0.00</div>
+          <div class="stat-change positive">
+            <span class="change-icon">↗</span>
+            +2% vs last month
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Total Income</span>
+            <div class="stat-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-value">$0.00</div>
+          <div class="stat-change positive">
+            <span class="change-icon">↗</span>
+            +8% vs last month
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Total Expenses</span>
+            <div class="stat-icon red">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M17 3C17 3 17 3 17 3L10.5 9.5L4 3V21L10.5 14.5L17 21V3Z" stroke="currentColor" stroke-width="2"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-value">$0.00</div>
+          <div class="stat-change negative">
+            <span class="change-icon">↘</span>
+            -5% vs last month
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Savings This Month</span>
+            <div class="stat-icon purple">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M20 12V8H6C5.46957 8 4.96086 7.78929 4.58579 7.41421C4.21071 7.03914 4 6.53043 4 6C4 5.46957 4.21071 4.96086 4.58579 4.58579C4.96086 4.21071 5.46957 4 6 4H18V2H6C4.89543 2 3.89543 2.89543 3.89543 4C2.89543 4 2 4.89543 2 6V18C2 19.1046 2.89543 20 4 20H20V12Z"
+                  stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-value">$0.00</div>
+          <div class="stat-change positive">
+            <span class="change-icon">↗</span>
+            +15% vs last month
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="charts-section">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Expense Breakdown</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="expenseChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Savings Trend (Last 6 Months)</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="savingsChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Transactions Section -->
+      <div class="transactions-section">
+        <div class="transactions-header">
+          <h3 class="transactions-title">Recent Transactions</h3>
+        </div>
+        <div class="transactions-list" id="transactionsList">
+          <!-- Transactions will be populated by JavaScript -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Chatbot Button -->
+  <div class="chatbot-float" id="chatbotFloat">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="9" cy="9" r="1" fill="currentColor"/>
+      <circle cx="15" cy="9" r="1" fill="currentColor"/>
+      <path d="M8 13C8 13 9.5 14 12 14S16 13 16 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Add Transaction Modal -->
+  <div class="transaction-modal-overlay" id="transactionModal">
+    <div class="transaction-modal">
+      <div class="modal-header">
+        <div class="transaction-tabs">
+          <button class="tab-btn active" id="expenseTab" data-type="expense">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Expense
+          </button>
+          <button class="tab-btn" id="incomeTab" data-type="income">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2V22M17 5H9.5C8.57174 5 7.6815 5.36875 7.02513 6.02513C6.36875 6.6815 6 7.57174 6 8.5C6 9.42826 6.36875 10.3185 7.02513 10.9749C7.6815 11.6312 8.57174 12 9.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6312 13.6815 18 14.5717 18 15.5C18 16.4283 17.6312 17.3185 16.9749 17.9749C16.3185 18.6312 15.4283 19 14.5 19H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Income
+          </button>
+        </div>
+        <button class="modal-close-btn" id="closeTransactionModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-content">
+        <form class="transaction-form" id="transactionForm">
+          <!-- Amount Input -->
+          <div class="form-group">
+            <label for="transactionAmount" class="form-label">Amount</label>
+            <div class="amount-input-wrapper">
+              <span class="currency-symbol" id="currencySymbol">$</span>
+              <input type="number" id="transactionAmount" class="amount-input" placeholder="Enter amount" step="0.01" required>
+            </div>
+            <div class="error-message" id="amountError"></div>
+          </div>
+
+          <!-- Category Selector -->
+          <div class="form-group">
+            <label for="transactionCategory" class="form-label">Category</label>
+            <div class="category-selector">
+              <select id="transactionCategory" class="category-select" required>
+                <option value="">Select category</option>
+              </select>
+              <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <polyline points="6,9 12,15 18,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="error-message" id="categoryError"></div>
+          </div>
+
+          <!-- Date Picker -->
+          <div class="form-group">
+            <label for="transactionDate" class="form-label">Date</label>
+            <div class="date-input-wrapper">
+              <input type="date" id="transactionDate" class="date-input" required>
+              <svg class="calendar-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2"/>
+                <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2"/>
+                <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="error-message" id="dateError"></div>
+          </div>
+
+          <!-- Description (Optional) -->
+          <div class="form-group">
+            <label for="transactionDescription" class="form-label">Description (Optional)</label>
+            <input type="text" id="transactionDescription" class="description-input" placeholder="Add a note...">
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="cancel-btn" id="cancelTransaction">Cancel</button>
+        <button type="submit" class="add-btn" id="addTransactionBtn" form="transactionForm">
+          <span class="btn-text">Add Transaction</span>
+          <div class="btn-spinner" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+              <path d="M12 2A10 10 0 0 1 22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <animateTransform attributeName="transform" type="rotate" dur="1s" repeatCount="indefinite" values="0 12 12;360 12 12"/>
+              </path>
+            </svg>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Toast -->
+  <div class="success-toast" id="successToast">
+    <div class="toast-content">
+      <svg class="toast-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <span class="toast-text">Transaction Added Successfully!</span>
+    </div>
+  </div>
+
+  <!-- AI Chatbot Modal -->
+  <div class="chatbot-modal-overlay" id="chatbotModal">
+    <div class="chatbot-modal">
+      <div class="chatbot-header">
+        <div class="chatbot-title">
+          <div class="ai-avatar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="title-text">
+            <h3>MySavrAI Assistant</h3>
+            <span class="status-indicator">
+              <div class="status-dot"></div>
+              Online
+            </span>
+          </div>
+        </div>
+        <div class="chatbot-actions">
+          <button class="minimize-btn" id="minimizeChatbot">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+          <button class="close-btn" id="closeChatbot">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2"/>
+              <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="chatbot-messages" id="chatbotMessages">
+        <div class="welcome-message">
+          <div class="message ai-message">
+            <div class="message-avatar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2"/>
+                <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="message-content">
+              <div class="message-text">
+                👋 Hello! I'm your MySavrAI financial assistant. I can help you with:
+                <br><br>
+                💰 Budget planning and analysis<br>
+                📊 Expense tracking insights<br>
+                💡 Savings recommendations<br>
+                📈 Financial goal setting<br>
+                <br>
+                What would you like to know about your finances?
+              </div>
+              <div class="message-time">Just now</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chatbot-input-area">
+        <div class="quick-actions" id="quickActions">
+          <button class="quick-action-btn" data-message="Show my spending summary">💰 Spending Summary</button>
+          <button class="quick-action-btn" data-message="How can I save more money?">💡 Savings Tips</button>
+          <button class="quick-action-btn" data-message="Analyze my expenses">📊 Expense Analysis</button>
+        </div>
+        <div class="input-container">
+          <div class="message-input-wrapper">
+            <textarea 
+              id="chatbotInput" 
+              class="message-input" 
+              placeholder="Ask me anything about your finances..."
+              rows="1"
+            ></textarea>
+            <button class="send-btn" id="sendMessage" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2"/>
+                <polygon points="22,2 15,22 11,13 2,9 22,2" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <div class="input-footer">
+            <span class="typing-indicator" id="typingIndicator" style="display: none;">
+              <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              AI is typing...
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

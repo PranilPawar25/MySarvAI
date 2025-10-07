@@ -1,0 +1,70 @@
+{
+    "Pranil": {
+        "profession": "student",
+        "income": 10000.0,
+        "expenses": {},
+        "savings": 0,
+        "chat_history": []
+    },
+    "aaa": {
+        "profession": "aaa",
+        "income": 10000.0,
+        "expenses": {
+            "2025-10": {
+                "home": 1500.0
+            }
+        },
+        "savings": 0,
+        "chat_history": []
+    },
+    "jk": {
+        "profession": "j'",
+        "income": 123579.0,
+        "expenses": {
+            "2025-10": {
+                "home": 1200.0
+            }
+        },
+        "savings": 0,
+        "chat_history": []
+    },
+    "fgh": {
+        "profession": "ghjk",
+        "income": 136019.0,
+        "expenses": {},
+        "savings": 0,
+        "chat_history": [],
+        "money_sources": [
+            {
+                "amount": 12563.0,
+                "source": "bonus",
+                "date": "2025-10-07"
+            }
+        ]
+    },
+    "df": {
+        "profession": "sd",
+        "income": 1346953.0,
+        "expenses": {
+            "2025-10": {
+                "grocery": 3456.0
+            }
+        },
+        "savings": 0,
+        "chat_history": [],
+        "money_sources": [
+            {
+                "amount": 1256.0,
+                "source": "gift",
+                "date": "2025-10-07"
+            }
+        ]
+    },
+    "d": {
+        "profession": "dsa",
+        "income": 1234567.0,
+        "expenses": {},
+        "savings": 0,
+        "chat_history": []
+    }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart Update Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 Chart Update Test</h1>
+    
+    <div class="test-section">
+        <h2>🎯 Test Instructions</h2>
+        <div class="status info">
+            <strong>How to test chart updates:</strong><br>
+            1. Open dashboard in another tab<br>
+            2. Add income/expenses using the + button<br>
+            3. Watch pie chart and line graph update automatically<br>
+            4. Verify line graph starts from 0
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🧪 Chart Update Features</h2>
+        <div class="status success">
+            ✅ <strong>Pie Chart Updates:</strong> Automatically updates when you add expenses<br>
+            ✅ <strong>Line Graph Zero Start:</strong> Always starts from 0 on Y-axis<br>
+            ✅ <strong>Dynamic Data:</strong> Charts reflect real user transactions<br>
+            ✅ <strong>Category Mapping:</strong> Expense categories mapped to chart segments<br>
+            ✅ <strong>Savings Trend:</strong> Line chart shows savings progression
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📈 Expected Behavior</h2>
+        <ul>
+            <li><strong>New Users:</strong> Charts start with all zeros</li>
+            <li><strong>Add Grocery Expense:</strong> Blue segment (Groceries) increases</li>
+            <li><strong>Add Dining Expense:</strong> Cyan segment (Dining) increases</li>
+            <li><strong>Add Transport:</strong> Green segment (Transport) increases</li>
+            <li><strong>Add Shopping:</strong> Red segment (Shopping) increases</li>
+            <li><strong>Add Income:</strong> Line graph shows positive savings trend</li>
+            <li><strong>Y-Axis:</strong> Always starts from 0, never negative minimum</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔧 Category Mapping</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px;">
+            <div><strong>Groceries (Blue):</strong> grocery, groceries, health, home, pets, toiletry</div>
+            <div><strong>Dining (Cyan):</strong> eating out, dining, food, entertainment</div>
+            <div><strong>Transport (Green):</strong> transport, taxi, car, sports</div>
+            <div><strong>Shopping (Red):</strong> shopping, clothes, bills, communication, other</div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🚀 Quick Test</h2>
+        <button onclick="window.open('dashboard.html', '_blank')">Open Dashboard</button>
+        <button onclick="window.open('login.html', '_blank')">Login First</button>
+        <div class="status info" style="margin-top: 10px;">
+            <strong>Test Steps:</strong><br>
+            1. Login with any email<br>
+            2. See charts starting from zero<br>
+            3. Add some expenses and income<br>
+            4. Watch charts update in real-time!
+        </div>
+    </div>
+    
+    <script>
+        console.log('📊 Chart Update Test Page Loaded');
+        console.log('🎯 Features implemented:');
+        console.log('  ✅ Dynamic pie chart updates');
+        console.log('  ✅ Line graph starts from zero');
+        console.log('  ✅ Category mapping for expenses');
+        console.log('  ✅ Savings trend tracking');
+    </script>
+</body>
+</html>
